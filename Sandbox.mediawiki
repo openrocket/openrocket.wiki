@@ -1,312 +1,66 @@
-<div style="text-align: center;">
-<div style="float: left;">[[Basic Rocket Design|&larr; Basic Rocket Design]]</div>
-<div style="float: right;">[[Advanced Flight Simulation|Advanced Flight Simulation &rarr;]]</div>
-[[User's Guide|&uarr; Back to Contents]]
-</div>
+== Overview ==
 
-{{UserGuideHelp}}
+In openrocket (12.09 and later), you are not limited to using just the built-in simulation variables in your plots and analysis.
+With the custom expression feature, you can write expressions to calculate other values of interest during the simulation. These can then be plotted or exported just like the built in variables.
 
-<p><span>&#160;</span></p>
-In this section, advanced design principles and concepts are discussed, with step-by-step instructions describing how to incorporate these techniques into designs created in <i>OpenRocket</i>. Implementing the techniques described in this section may require specialized materials and electronic devices intended for use only by experienced rocketeers.<br><br>
+Custom expressions are added to your rocket document from the 'Analyze' menu under custom expressions. This will open a window showing all your custom expressions.
 
-Advanced rocket design encompasses configurations for high power rockets generally, including:
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>recovery systems,</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>through-the-wall fin construction,</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>electronic and dual deployment,</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>complex multi-staging (such as motor racking) and motor clustering, and</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>roll stabilization.</p><p>And, utilizing mass and center of gravity (CG) overrides will improve <i>OpenRocket</i> flight and recovery simulation accuracy.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">&#160;</p>
+[[File:custom_expressions.png]]
 
-= <br><br>Increasing Simulation Accuracy by Overriding Mass and Center of Gravity =
+Initially there will be no custom expressions, so you will need to add one using the ''New expression'' button in the lower right. This opens the expression builder window. You can also import expressions from another .ork file.
 
-&lt;&lt;INSERTION POINT&gt;&gt;
+== Building expressions ==
 
-== <br>Adhesive, Paint, and Other Weight Factors ==
+[[File:expression_builder.png]]
 
-&lt;&lt;INSERTION POINT&gt;&gt;
+You must specify a name for the expression, a short symbol, the units of the resulting value, and of course the expression itself. After you enter a valid value in each of the fields the adjacent indicator will change from red to green. Only when all indicators are green will you be able to add or update the expression.
 
-= <br><br>Recovery Systems =
+* The name field can be arbitrary, it only must have not been used before.
+* The symbol field is intended for a short (locale-independent) symbol representing the value. It must not have been used before, contain no numbers, whitespaces, special characters such as brackets or operators.
+* There are no restrictions on the unit, it can even be empty for dimensionless quantities. However, if you enter a standard SI unit then you will be able to automatically convert the units when plotting or exporting. The available SI units are: m, m^2, m/s, kg, kg m^2, kg m^3, N, Ns, s, Pa, V, A, J, W, kg m/s, Hz, K. They must match exactly. 
+* The expression must only contain valid symbols, operators and numbers and must make sense mathematically. For convenience, the adjacent indicator updates on-the-fly.
+* It is possible to nest custom expressions, i.e. you can use the symbol defined for a custom expression in another expression. However, you must ensure that expressions are calculated in the correct order if you do this. This can be done using the blue arrows in the custom expression pane to adjust the order of calculation.
 
-== <br>Recovery Techniques ==
+To see a list of the available variables and their symbols, click the ''Insert Variable'' button. This will open a window from which you can choose a variable and insert it (at the current cursor position) in the expression box. This is particularly useful because you may not be able to type some of the symbols on your keyboard. The ''insert operator'' window is similar and shows all the available mathematical operators and functions.
 
-Recovery systems are intended to return a rocket safely to the ground, without harm to people or damage to the rocket or other objects. Though recovery mechanisms vary greatly, recovery systems generally include elements of one or more of these techniques:
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>featherweight</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>break-apart</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>streamer</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>parachute</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>helicopter</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>gliding</p>
+== Index expressions ==
 
-=== <br>Featherweight and Break-Apart Recovery ===
+The custom expressions are calculated at each time step of the simulation, however there are some cases where it is useful to have access to earlier values of a given variable. This is possible using ''index expressions''. These use a square bracket syntax to specify the time (in seconds) for the variable you want. For example, the expression:
+ m / m[0]
+would give the ratio of the current mass to the launch mass at time 0. Similarly, 
+ m - m[t-1]
+would give you the change in mass over the last second.
+ 
+You can specify any valid sub-expression inside the square brackets, the only restriction is that you can't nest another index/range expression inside the square brackets.
 
-Featherweight and break-apart recovery work by creating enough drag to ensure that the terminal velocity of the rocket is so low that it won't be damaged or do damage when it hits the ground. Featherweight designs are often minimum diameter rockets that eject the burned-out motor casing altogether, or use the ejection charge to shift the casing position rearward after motor burnout (within an extended motor hook), to induce instability and cause the rocket to tumble. Break-apart recovery, aerodynamically, does the same thing, increasing drag and inducing instability by breaking the rocket into two or more sections connected together by a shock cord. Typically, a feather weight rocket, and each section of a break-apart rocket weighs less than one ounce.<br><br>
+When indexed expressions are calculated, interpolation is used to get the value exactly at the specified time, independent of the time steps of the simulation.
 
-==== <br>Example Featherweight Design ====
+If you specify a time smaller than 0 or greater than t then it will be clipped to 0 or t respectively. You can't access data that has not been calculated yet.
 
-&lt;&lt;CONTINUED INSERTION POINT&gt;&gt;
+== Range expressions ==
 
-Ejecting burned-out motor casings is not allowed in NAR contests unless a streamer or parachute is attached to the ejected casing.<br>
+It is sometimes useful to have access to a range of values of a particular variable rather than just one point. Openrocket includes a number of useful operators for calculating statistics and other properties of ranges. These operators can be identified in the operator selection box by the ''[:]'' which will already have been filled out in place of one of more of the parameters.
 
-==== <br>Example Break-Apart Design ====
+Range expressions are defined with a square bracket syntax similar to index expressions, but with a '':'' used to separate the lower and upper bounds of a range. For example, suppose we had an accelerometer on our rocket which (as many do) includes some low-pass filtering on the output. This can be modeled as a moving average, and defined with a custom expression such as:
+ mean(At[t-0.5:t])
+which will calculate a moving mean for the variable At (total acceleration) over the last 0.5 seconds of data.
 
-&lt;&lt;CONTINUED INSERTION POINT&gt;&gt;
+As with index expressions, the upper and lower bounds can be any valid expression. If omitted, the upper bound will default to t and the lower bound to 0, so the above expression can also be written
+ mean(At[t-0.5:])
 
-=== <br>Streamer and Parachute Recovery ===
+In this particular case, we might want to make the expression more realistic by clipping accelerations above a given threshold and perhaps returning the actual voltage from the sensor, for example:
+ 0.2 * uclip( mean(At[t-.5:]), 10 )
 
-Streamers and parachutes add drag to slow the rocket descent rate.  Generally, a larger streamer is always better. But, streamer size is an example of the principle of diminishing marginal returns, eventually making a streamer larger will only add slightly increase drag (a rocket weighing more than 10 oz is beyond the effective use of a streamer). On the other hand, because of their efficiency, parachutes create more drag with less cloth than any other method, and virtually all high power rockets use parachutes.<br>
+Note that when range expressions are calculated the data is generated by interpolation over the specified range with a fixed time step equal to the default time step set in your simulation options. This is independent of the current time step ''dt'' used by the simulation engine. When generated, range expressions include the start time and step information. The facilitates easy integration or optimization with functions such as ''trapz([:])'' for trapezoidal integration or ''tnear([:],x)'' for finding the time value when a variable is nearest a specified value.
 
-==== <br>Example Streamer Design ====
+For a complete list of all the operators available see the operator selection list when making a new expression.
 
-&lt;&lt;INSERTION POINT&gt;&gt;
+== Troubleshooting ==
 
-NAR requires 10 square cm of streamer area per gram of mass in contest models.
+While openrocket makes a reasonable attempt to check your expression as you enter it, it is still possible to enter something invalid or that can't be calculated for some reason. In this case you will simply end up with no data available to plot after running the simulation.
 
-==== <br>Example Parachute Design ====
+If you can't figure out why your expression is not generating any data or can't be accepted by the expression builder then you might find some useful information in the error log. This can be accessed from the help -> debug log menu. Any relevant messages are probably under the 'USER' category.
 
-&lt;&lt;INSERTION POINT&gt;&gt;
+It should not be possible to cause a crash with an invalid expression. If you manage to please report the bug and include your expression.
 
-NAR requires 5 square cm of parachute area per gram of mass in contest models.
-
-=== <br>Helicopter and Gliding Recovery ===
-
-==== <br>Helicopter Recovery ====
-
-Helicopter recovery relies upon rigid lift-generating blades and auto-rotation to slow terminal velocity. This design technique is the most complicated of all, and requires that the entire rocket be designed around the recovery device. As important, the stresses generated by rapidly spinning blades hitting the ground effectively limits the use of this technique to low mass (model) rockets.<br>
-
-==== <br>Gliding Recovery ====
-
-A glider uses aerodynamic lift to control terminal velocity. However, because the aerodynamic requirements of vertical flight are vastly different than gliding flight, to make this transition there must be a shift in the center of gravity or the center of pressure.  This transition can be made by reducing mass (ejecting the motor mount tube and weights) or changing aerodynamic signature (ejection activated fin-elevators or swing-wings). Radio and other control systems are currently being used to fly gliding recovery rockets, even high power.<br>
-
-==== <br>Example Design ====
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-== <br>Protecting Recovery Components ==
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-=== <br>Heat Shields ===
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-==== <br>Fire Resistant Wading and Blankets ====
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-==== <br>Piston Ejection ====
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-=== <br>Ejection Gas Cooling ===
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-==== <br>Cooling Mesh ====
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-==== <br>Baffles ====
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-=== <br>CO<sub>2</sub> Ejection Devices ===
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-= <br><br>Tube Fins and Ring Tails =
-
-== <br>Tube Fins ==
-
-A tube fin is just that, using a shorter section of body tube, adhered to the main body tube, as a fin, with or without other flat fins. Although this type of rocket is easy enough to build, creating an accurate simulation can be anything but.
-
-<br>The aerodynamic flight of a rocket is affected by both how far the tip of a fin is from the body of the rocket <u>and</u> the surface area and profile of the fin. Using a 1 inch diameter tube, 2" long as an example, the tube fin has a surface area equal to pi (22/7) times the tube diameter times its length, or about 6 square inches. But, looking at the tube fin from the side (in profile), its area is length times height (the tube diameter), or about 2 square inches. Dividing the former by the later, three "flat" fins are aerodynamically about the same as one tube fin.
-
-<br>So, to simulate tube fins, <i>for each tube fin</i>, <u>three flat fins having the same profile as the tube fin</u> are substituted. One tube fin equals three flat fins, two tube fins equals six flat fins, and so on. <i>OpenRocket</i> allows a maximum of eight fins per fin set, so six tube fins of the same kind can be represented by six fin sets (each containing three flat fins), or by three fin sets (two containing eight flat fins and one containing two flat fins). Just be aware that the <i> Too many parallel fins</i> warning in <i>OpenRocket</i> activates when more than eight total fins are created, and <u>this warning appears in the results of every flight simulation</u>.
-
-<br>How does that work in <i>OpenRocket</i>?  First, load the <i>Simple model rocket</i> example:
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">1.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>At the <i>OpenRocket</i> <i>main window</i>, left-click the <i>File</i> menu, then left-click <i>Open example design</i> in the drop-down menu.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">2.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>In the pop-up <i>Open example design</i> box, left-click the "<i>A simple model rocket</i>" selection, then left-click the <i>Open</i> button.</p>
-
-=== <br>Tubes as Fins ===
-
-<br>Keeping in mind how tube fin simulation is done as described above, the <i>Simple model rocket</i> example design is converted to six tube fins, each with a 45 degree slant on the leading edge, following these steps:
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">3.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click the <i>Body tube</i> component in the <i>Rocket design</i> view, and write down the <i>Wall thickness</i> of the tube.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">4.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click the <i>Trapezoidal fin set</i> component in the <i>Rocket design</i> view.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">5.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Number of fins</i> to 6 (six tube fins).</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">6.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Root chord</i> to 2 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">7.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Tip chord</i> to 1 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">8.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Height</i> to 1 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">9.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Sweep angle</i> to 45 degrees (the <i>Sweep length</i> will automatically calculate).</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">10.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Thickness</i> to match the fin tube <i>Wall thickness</i> from Step 3 (.039).</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">11.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Now, to create flat fin sets for each tube fin, left-click the <i>Split fins</i> button.</p>
-
-<br>At this point, six individual fin sets have been created, each fin set containing one fin.
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">12.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Next, double left-click <i>Trapezoidal fin set #1</i>, and change the <i>Number of fins</i> to 3. Make sure the <I>Fin rotation</i> is 0 degrees, then left-click the <i>Close</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">13.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <i>Back view</i> button so that you can see the fin angles for the remaining steps.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">14.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click <i>Trapezoidal fin set #2</i>, and change the <i>Number of fins</i> to 3. Change  the <i>Fin rotation</i> to 20 degrees (360 degrees divided by 18 fins), then left-click the <i>Close</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">15.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click <i>Trapezoidal fin set #3</i>, and change the <i>Number of fins</i> to 3. Change the <i>Fin rotation</i> to the previous rotation plus 20 degrees (20 degrees + 20 degrees = 40 degrees), then left-click the <i>Close</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">16.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Repeat the previous step for each of the remaining fin sets, increasing the <i>Fin rotation</i> by an additional 20 degrees for each set (0, then 20, then 40 then 60, and so on).</p>
-
-<br> At this point, each fin set contains 3 fins, 18 fins in all.
-<p style="text-indent: -0.5in; margin-left: 0.5in">17.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Now, rotate the launch lug so that it is between fins. Double left-click the <i>Launch lug</i> component and change the <i>Radial position</i> to 10 degrees, then left-click the <i>Close</I> button.</p>
-
-<br>The conversion is complete. Left-click the <i>Side view</i> button to see the completed rocket in profile.
-
-<br>By adjusting the <i>Tip chord</i> length and <i>Sweep angle</i>, tube fin angles from 90 degrees to virtually any other angle can be created.
-
-=== <br>Tube Around Each Fin ===
-
-<br>This section describes how to convert a simple model rocket design to flat fins with tube fins surrounding each at the trailing edge. The tube fins are the same diameter as the main body tube.
-
-<br>Beginning with the <i>Simple model rocket</i> example started above, modify the main flat fins as follows:
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">3.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click the <i>Body tube</i> component in the <i>Rocket design</i> view window, and write down the <i>Outer Diameter</i>, <i>Inner Diameter</i>, and <i>Wall thickness</i>, (2.5, 2.3, and .1 cm). Then, left-click the <i>Close</I> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">4.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click the <i>Trapezoidal fin set</i> component in the <i>Rocket design</i> view window.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">5.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Root chord</i> to 8 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">6.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Tip chord</i> to 2 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">7.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Height</i> to the outside diameter of the tube fin, 2.5 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">8.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Sweep length </i> to 6 cm (the <i>Sweep angle</i> will automatically calculate).</p>
-
-<br>Now, the main flat fins need to be converted from trapezoid to freeform, and then notched to accept the tube fins.
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">9.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <i>Convert to freeform</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">10.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <i>Shape</I> tab.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">11.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>On the graph of the fin, left-click on a fin line to create a new coordinate, and repeat doing so in different places until there are seven coordinate boxes.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">12.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>In the x/y table, change the coordinates to the following points:</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>0 | 0</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>6 | 2.5</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>6 | 2.4</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>8 | 2.4</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>8 | 0.1</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>6 | 0.1</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>6 | 0.1</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">13.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Then reposition the fin, left-clicking the <i>General</i> tab, and changing the <i>Relative position to - plus</i> to "-2" cm. Then, left-click the <i>Close</I> button.</p>
-
-<br>Now that the main flat fins are done, its time to add the surrounding tube fins.
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">14.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <I>Body tube</I> component in the <i>Rocket design</i> view window, then, in the <i>Add a new component</i> window, left-click <i>Trapezoidal fin set.</i></p>
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">15.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Number of fins</i> to 3 (three tube fins).</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">16.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Root chord</i> to 2 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">17.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Tip chord</i> to 2 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">18.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Height</i> to 2.5 cm, the inside diameter of the tube.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">19.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Sweep length</i> to 0 cm (the <i>Sweep angle</i> will automatically calculate).</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">20.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Change the <i>Thickness</i> to .1 cm.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">21.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Now, create substitute flat fin sets for each tube fin, left-click the <i>Split fins</i> button.</p>
-
-<br>At this point, three individual trapezoidal fin sets have been created, each fin set containing one fin.
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">22.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <i>Back view</i> button so that you can see the fin angles for the remaining steps.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">23.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click <i>Trapezoidal fin set #1</i>, and change the <i>Number of fins</i> to 3. Change the <I>Fin rotation</i> to 30 degrees (360 degrees divided by 12 fins [9 tube fins plus 3 flat fins]), then left-click the <i>Close</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">24.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click <i>Trapezoidal fin set #2</i>, and change the <i>Number of fins</i> to 3. Change the <i>Fin rotation</i> to the previous rotation plus 30 degrees (30 degrees + 30 degrees = 60 degrees), then left-click the <i>Close</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">25.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>Double left-click <i>Trapezoidal fin set #2</i>, and change the <i>Number of fins</i> to 3. Change the <i>Fin rotation</i> to the previous rotation plus 30 degrees (60 degrees + 30 degrees = 90 degrees), then left-click the <i>Close</i> button.</p>
-
-<br> At this point, the rocket has three trapezoidal fin sets containing 3 fins each, plus the 3 flat fins, 12 fins in all.
-
-<p style="text-indent: -0.5in; margin-left: 0.5in">26.<span>&#160;&#160;&#160;&#160;&#160;&#160;</span>To finish, rotate the launch lug so that it is between fins. Double left-click the <i>Launch lug</i> component and change the <i>Radial position</i> to 15 degrees, then left-click the <i>Close</I> button.</p>
-
-<br>The conversion is complete. Left-click the <i>Side view</i> button to see the completed rocket in profile. Although the tube notches can be seen, separate from the substitute tube fins, this design is the aerodynamic equivalent for simulation purposes.
-
-== <br>Ring Tails ==
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-= <br><br><i>Through-the-Wall</i> Fin Mounting =
-
-Model rocket fins are usually glued to the surface of an airframe. However, when higher thrust motors are used (E and above) the increased thrust can literally rip fins off or shoot a motor up through the airframe.  Instead, "through-the-wall" (TTW) mounting refers to fins that protrude through a slot in the airframe and are glued to the motor mount tube, one or more centering rings, and the airframe surrounding the slot.  This construction technique significantly strengthens fin joints and motor mounts.<br><br>
-
-<p>There are three measurements necessary to create a fin tab: tab length, tab height, and tab position.</p>
-<p style="text-indent: -1in; margin-left:
-1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span><span style="font-weight: bold">Tab length</span> is the distance from one side of the fin tab to the other. This is also the length of the slot that is cut through the airframe, the distance between the inside edges of the outermost centering rings.</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span><span style="font-weight: bold">Tab height</span> is the distance from outside of the airframe to the outside of the motor mount tube. This is calculated as follows: (BT OD - MMT OD) / 2, where BT is the airframe body tube and MMT is the motor mount tube diameters.</p>
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span><span style="font-weight: bold">Tab position</span> is the distance from the root chord reference point to the fin tab reference point. <i>OpenRocket</i> features three choices:</p>
-<p style="margin-left: 1in">Relative to:</p>
-<p style="text-indent: -1.5in; margin-left: 1.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>-<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>the chord root leading edge &#8211; the tab position is the distance from the fin chord root leading edge to the fin tab leading edge. </p>
-<p style="text-indent: -1.5in; margin-left: 1.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>-<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>the chord root midpoint &#8211; the tab position is the distance from the fin chord root midpoint to the fin tab midpoint.</p>
-<p style="text-indent: -1.5in; margin-left: 1.5in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>-<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>the chord root trailing edge &#8211; the tab position is the distance from the fin chord root trailing edge to the fin tab trailing edge. </p>
-<br>
-<p><i>OpenRocket</i> will automatically calculate fin tab dimensions, within the following constraints:</p>
-<p style="text-indent: -1in; margin-left:
-1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>If there are no centering rings beneath a fin, the trailing edge of the fin tab is the fin chord trailing edge and the leading edge of the fin tab is the fin chord leading edge.</p>
-<p style="text-indent: -1in; margin-left:
-1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>If only one centering ring is beneath a fin, the trailing edge of the fin tab is the fin chord trailing edge and the leading edge of the fin tab is the trailing edge of the centering ring.</p>
-<p style="text-indent: -1in; margin-left:
-1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>If two centering rings are beneath a fin, the trailing edge of the fin tab is the leading edge of the trailing centering ring and the leading edge of the fin tab is the trailing edge of the leading centering ring.</p>
-<p style="text-indent: -1in; margin-left:
-1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>If more than two centering rings are beneath a fin, referring to the centering rings in order from the trailing edge to the leading edge of the fin chord, the trailing edge of the fin tab is the leading edge of the first centering ring and the fin tab leading edge is the trailing edge of the second centering ring. <i>OpenRocket</i> supports only one fin tab on each fin.</p>
-<br>
-
-<p>Converting a simple rocket to through-the-wall design:</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">1.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>At the <i>OpenRocket</i> <i>main window</i>, left-click the <i>File</i> menu, then left-click <i>Open example design</i> in the drop-down menu.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">2.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>In the pop-up <i>Open example design</i> box, left-click the "<i>A simple model rocket</i>" selection, then left-click the <i>Open</i> button.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">3.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>In the <i>Rocket design</i> view, double left-click the <i>Trapezoidal fin set</i> component.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">4.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <i>Fin tabs</i> tab.</p>
-<p style="text-indent: -0.5in; margin-left: 0.5in">5.<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Left-click the <i>Calculate automatically</i> button.</p>
-<p>And, a through-the-wall fin tab is automatically created between the two motor mount centering rings.</p>
-
-= <br><br>Electronic and Dual Deployment =
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-= <br><br>Clustering and Multi-staging =
-
-Complex rockets fall into two basic categories, a rocket that is propelled by a cluster of motors intended to be simultaneously ignited or multi-staged (massively-staged), propelled by a series of  motors that successively ignite the next in line when the prior motor burns out.
-
-== <br>Motor Clustering ==
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-== <br>Conventional Staging ==
-
-A "closed-hull" design with a separating airframe in which finned-stages holding motors are stacked up, and lower stages holding burned-out casings separate under pressure as upper stages ignite. Conventional staging is inherently limited to three stages because of the "Pisa Effect" which results in an increasing arcing trajectory with each stage.
-
-&lt;&lt;CONTINUE INSERTION POINT&gt;&gt;
-
-== <br>Rack Staging ==
-
-An "open-hull" design with a non separating airframe in which motors are staked up, end-to-end, in a frame, and only the burned-out casings are ejected under pressure as higher stages ignite, stage-after-stage. So long as high average impulse lower stage motors are used to ensure adequate initial velocities, rack staging is not inherently limited because this design overcomes the "Pisa Effect."
-
-&lt;&lt;CONTINUE INSERTION POINT&gt;&gt;
-
-= <br><br>Roll Stabilization =
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-= <br><br>Regulatory Concerns =
-
-Rocketry is subject to regulation by federal, state, and local governments, and most of the regulations that rocketeers must follow are promulgated by the National Fire Protection Association (NFPA) and the Federal Aviation Administration (FAA). The NFPA divides rockets into two major classifications, model rockets (NFPA &sect; 1122) and high power rockets (NFPA &sect; 1127), the difference primarily being weight and power, as follows:
-
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>Model Rocket. A rocket vehicle that weighs no more than 1500 g (53 oz) with motors installed, is propelled by one or more model rocket motors having an installed total impulse of no more than 320 N-sec (71.9 lb-sec), and contains no more than a total of 125 g (4.4 oz) of propellant weight. (NFPA &sect; 1122, subd. 3.3.7.2.)</p>
-
-<p style="text-indent: -1in; margin-left: 1in"><span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>&#8226;<span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>High Power Rocket. A rocket vehicle that weighs more than 1500 g (53 oz) with motors installed and is either propelled by one or more high power rocket motors or by a combination of model rocket motors having an installed total impulse of more than 320 N-sec (71.9 lb-sec). (NFPA &sect;1127, subd. 3.3.13.1.)</p>
-
-Within the high power rocket classification, a subclassification for &#8220;complex&#8221; rockets is defined as a high power rocket that is multi-staged or propelled by a cluster of two or more rocket motors. (NFPA &sect;1127, subd. 3.3.13.1.1.) And, a high power rocket launched with an installed total impulse greater than 2,560 N-sec (576 lb-sec) must have an electronically actuated recovery system. (NFPA &sect;1127, subd. 4.10.2.)<br>
-
-== <br>National Association of Rocketry ==
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-== <br>Tripoli Rocketry Association ==
-
-&lt;&lt;INSERTION POINT&gt;&gt;
-
-= <br><br><i>User Guide</i> Contributions =
-
-''Use the clustered, staged and dual-deploy example designs to cover the more advanced motor and recovery configuration options. Talk about using mass and CG overrides to improve accuracy.''
-''Special designs that might have their own sub-chapters:''<br />
-''- clusters + staged (including rack rocket (http://sourceforge.net/apps/phpbb/openrocket/viewtopic.php?f=3&t=28))''<br />
-''- dual-deploy and other more advanced recovery options (if we can think of any)''<br />
-''- roll stabilization'' <br />
-
-''It would be good to include a description on how the different components affect the simulations and what the limits are (e.g. an inner tube won’t affect the aerodynamics even if you move it outside of the body tube).''
-<br><br>
-
-----
-<div style="text-align: center;">
-<div style="float: left;">[[Basic Rocket Design|&larr; Basic Rocket Design]]</div>
-<div style="float: right;">[[Advanced Flight Simulation|Advanced Flight Simulation &rarr;]]</div>
-[[User's Guide|&uarr; Back to Contents]]
-</div>
+Custom expressions are interpreted during the simulation and are necessarily much slower than `native' datatypes. For a few simple expressions you probably won't notice much speed difference but it can become particularly significant if you have range expressions. If speed is an issue for you then you might want to consider implementing your expression as a [[Simulation_Listeners|simulation listener]].
