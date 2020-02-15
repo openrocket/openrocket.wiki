@@ -6,7 +6,7 @@ The main web site for OpenRocket is http://www.openrocket.info
 
 * [[User's Guide]]
 * [[Feature comparison]]
-* [[FAQ|Frequently asked questions]]
+* [[FAQ]]
 * [[Tips]]
 * [[List of useful custom expressions]]
 * [[Scripting with Python and JPype]]
