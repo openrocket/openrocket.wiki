@@ -1,3 +1,5 @@
+@Houkime writes:
+
 #340 points to the [Developer's Guid](http://wiki.openrocket.info/Developer%27s_Guide) as a source for building instructions, but it is needlessly convoluted and tied to IDE (which i don't use).
 
 On the other side, build.xml is just an Apache Ant build file.
