@@ -3,14 +3,13 @@ This is the wiki for OpenRocket, an open-source model rocket simulator.  The Ope
 The main web site for OpenRocket is http://www.openrocket.info
 
 ## OpenRocket Documentation
-
 * [[User's Guide]]
 * [[Feature comparison]]
 * [[FAQ]]
 * [[Tips]]
 * [[List of useful custom expressions]]
 * [[Scripting with Python and JPype]]
-* [http://openrocket.sourceforge.net/documentation.html Technical Documentation]
+* [Technical Documentation](http://openrocket.info/documentation.html)
 * [[Resources]]
 
 ## Developer Resources
@@ -18,9 +17,9 @@ The main web site for OpenRocket is http://www.openrocket.info
 * [[Creating guided tours]]
 * [[ReleaseProcess|Release Process]]
 * New feature discussion pages:
-** [[Feature wishlist]]
-** [[Component databases]]
-** [[Plugin system]]
-** [[User interface]]
-** [[Remote library interface]]
-* '''[[Instructions for translators]]'''
+  * [[Feature wishlist]]
+  * [[Component databases]]
+  * [[Plugin system]]
+  * [[User interface]]
+  * [[Remote library interface]]
+* **[[Instructions for translators]]**
