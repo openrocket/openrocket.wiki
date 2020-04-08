@@ -20,19 +20,19 @@ Works on my Arch Linux (while downloaded .jar doesn't btw).
 
 About Windows I cannot provide instructions though since i don't have it.
 
-@ itshanney commented:
-Note: You will need to ensure that you have JDK 8 and not newer. #347 is the issue that will deliver support for newer versions of Java, but that's not complete yet. In the meantime, ensure Java 8 is your JDK being used.
-
 Your instructions are in essence correct. This is the basic procedure, assuming Linux, as you mentioned:
 
-Install JDK 8. OpenJDK 8 is probably the most popular here.
-Install Apache Ant and add to your PATH.
-Git clone the code as you have done.
-cd into openrocket folder
-I would advise to start in core folder to test your setup
-ant build
-Wrapping that all up into a set of commands that can be used, give this a try. Sorry I don't use Arch Linux, but you can "translate" to your distro.
+1. Install JDK 11 (OpenJDK 11 is probably the most popular).
+2. Install Apache Ant and add to your PATH.
+3. Git clone the code as you have done.
+4. cd into openrocket folder
+5. Type `ant` to build the project.
 
 ```
-sudo apt-get install openjdk-8-jdk ant git mkdir -p ~/Code cd ~/Code git clone https://github.com/openrocket/openrocket cd openrocket/core ant build
+sudo apt-get install openjdk-11-jdk ant git 
+mkdir -p ~/Code 
+cd ~/Code 
+git clone https://github.com/openrocket/openrocket 
+cd openrocket/core 
+ant 
 ```
