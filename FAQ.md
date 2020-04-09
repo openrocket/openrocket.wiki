@@ -1,5 +1,11 @@
 This page lists various frequently asked questions.  Most of these are categorized as "How to" questions for various design issues.
 
+## Why do I get a Java error when I run OpenRocket?
+The most common cause for this is because you're trying to run OpenRocket 15.03 on a version of Java that's newer than Java 8. OpenRocket 15.03 requires Java 8 and will not run on a newer version of Java.
+
+## When will OpenRocket run on a newer version of Java?
+As of Apr 1, 2020, the development team has successfully migrated the OpenRocket codebase to Java 9+. This means that new versions of OpenRocket should run just fine on newer versions of Java. Please stay tuned for a release later this year.
+
 ## How to use motor configurations? 
 OpenRocket uses the notion of **motor configurations** for rocket designs.  Each motor configuration corresponds to a configuration you are planning on launching your rocket with.  For example for a simple small rocket you could define three configurations, one using an A8-3 motor, one using a B4-4 motor, and one using a C6-3 motor.  For a multi-stage or clustered rocket you can define and experiment with many other motor configurations easily and switch between them.  You can define any number of motor configurations for a rocket design.
 
