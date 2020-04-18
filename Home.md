@@ -4,6 +4,7 @@ The main web site for OpenRocket is http://www.openrocket.info
 
 ## OpenRocket Documentation
 * [[User's Guide]]
+* [[Change Log]]
 * [[Feature comparison]]
 * [[FAQ]]
 * [[Tips]]
