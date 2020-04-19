@@ -12,9 +12,10 @@ sudo apt-get install openjdk-11-jdk ant git
 mkdir -p ~/Code 
 cd ~/Code 
 git clone https://github.com/openrocket/openrocket 
-cd openrocket/core 
+cd openrocket
 ant 
 ```
+The JAR file is created as swing/build/jar/OpenRocket.jar
 
 Running OpenRocket
 ------------------
