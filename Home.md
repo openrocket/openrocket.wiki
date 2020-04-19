@@ -5,10 +5,10 @@ The main web site for OpenRocket is http://www.openrocket.info
 ## OpenRocket Documentation
 * **[[User's Guide]]**
 * [Release Notes](http://openrocket.info/release_notes.html)
-* [[Feature comparison]]
+* [[Feature Comparison]]
 * [[FAQ]]
 * [[Tips]]
-* [[List of useful custom expressions]]
+* [[List of Useful Custom Expressions]]
 * [[Scripting with Python and JPype]]
 * [Technical Documentation](http://openrocket.info/documentation.html)
 * [[Resources]]
