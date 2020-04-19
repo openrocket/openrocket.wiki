@@ -12,7 +12,6 @@ The main web site for OpenRocket is http://www.openrocket.info
 * [[Scripting with Python and JPype]]
 * [Technical Documentation](http://openrocket.info/documentation.html)
 * [[Resources]]
-* [[Change Log]]
 
 ## Developer Resources
 * [[Developer's Guide]]
