@@ -27,7 +27,7 @@ If you need more fine-grained control on what components are in which tubes, you
 
 Note that you can create clusters of clusters by attaching inner tubes to other inner tubes, but ''the motors attached to such configurations will not be counted up correctly!''  This is a known bug that will be addressed in later versions.
 
-The cluster techniques can also be combined with a [[#How do I create a staged rocket?|staged rocket]].
+The cluster techniques can also be combined with a **How do I create a staged rocket?**.
 
 ## How do I create a staged rocket?
 First, the components belonging to different stages must be attached to separate stage components.  You can add stages to the rocket by clicking the ''New stage'' button on the main design window.  Stages are always used from the lowest to the highest, and when an upper-stage motor ignites all lower stages are automatically dropped off.
@@ -38,7 +38,7 @@ In larger staged rockets that don't have ejection charges the ignition event mus
 
 Each of the events can take an additional delay parameter.  This allows taking into account for example the time for an ejection charge to light up the next stage or the time for an onboard computer to ignite the next stage.  It can also be used for timed ignition, by setting the ejection event to ''Launch'' plus ''n'' seconds.
 
-The staging techniques can also be combined with a [[#How do I create a clustered rocket?|clustered rocket]].
+The staging techniques can also be combined with a **How do I create a clustered rocket?**.
 
 ## How do I create external pods to the rocket? 
 External pods are currently not supported by OpenRocket.  This feature has been considered, but it requires more knowledge of how to reliably simulate such configurations.  If you know about such simulation or would like to implement it, please [http://openrocket.sourceforge.net/contact.html contact us]!
