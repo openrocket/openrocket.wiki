@@ -12,6 +12,3 @@
 10. [[Simulation Listeners]]
 11. [[Other Stuff]]
 12. [[FAQ]]
-
-## Appendices
-1. [[Component Details]]
