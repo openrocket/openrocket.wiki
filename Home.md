@@ -17,6 +17,7 @@ The main web site for OpenRocket is http://www.openrocket.info
 ## Developer Resources
 * [[Developer's Guide]]
 * [[Creating guided tours]]
+* [[OpenRocket File Format]]
 * [[Release Process]]
 * [[Instructions to build from terminal]]
 * New feature discussion pages:
