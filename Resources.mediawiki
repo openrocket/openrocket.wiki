@@ -1,6 +1,5 @@
 Below are resources that have been found useful in the analysis of model rockets. Many useful scientific aerodynamic articles and documents are available at the invaluable [http://ntrs.nasa.gov/ NASA Technical Resources Server (NTRS)].
 
-
 : ''[http://openrocket.sourceforge.net/documentation.html Development of an Open Source model rocket simulation software]'', Sampo Niskanen, 2009.
 :: Master's thesis describing the methods used by OpenRocket.
 : ''[http://www.apogeerockets.com/Education/downloads/barrowman_report.pdf The Theoretical Prediction of the Center of Pressure]'', James and Judith Barrowman, 1966.
