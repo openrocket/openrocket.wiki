@@ -166,6 +166,23 @@ A note about the `<shape>` tag: most of its values are the same as the field in 
 </trapezoidfinset>
 ```
 ### 1.3.6 ellipticalfinset
+```xml
+<ellipticalfinset>
+    <name>Elliptical fin set</name>
+    <position type="bottom">0.0</position>
+    <finish>normal</finish>
+    <material type="bulk" density="680.0">Cardboard</material>
+    <fincount>3</fincount>
+    <rotation>0.0</rotation>
+    <thickness>0.003</thickness>
+    <crosssection>square</crosssection>
+    <cant>0.0</cant>
+    <filletradius>0.0</filletradius>
+    <filletmaterial type="bulk" density="680.0">Cardboard</filletmaterial>
+    <rootchord>0.05</rootchord>
+    <height>0.05</height>
+</ellipticalfinset>
+```
 ### 1.3.7 tubefinset
 ## 1.4: Simulation components
 Simulation components include `<masscomponent>, <shockcord>, /motormount/<motor>`. These components only effect the mass distribution in simulations.
