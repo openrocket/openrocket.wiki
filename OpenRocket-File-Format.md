@@ -71,54 +71,56 @@ All of the below parts must be contained in a `<subcomponents>` tag.
 ### 1.3.1: nosecone
 `<nosecone>` is defined by:
 ```xml
-<name>Nose cone</name>
-<finish>normal</finish>
-<material type="bulk" density="500.0">Basswood</material>
-<length>0.22</length>
-<thickness>0.002</thickness>
-<shape>power</shape>
-<shapeclipped>false</shapeclipped>
-<shapeparameter>0.4</shapeparameter>
-<aftradius>0.075</aftradius>
-<aftshoulderradius>0.0</aftshoulderradius>
-<aftshoulderlength>0.0</aftshoulderlength>
-<aftshoulderthickness>0.0</aftshoulderthickness>
-<aftshouldercapped>false</aftshouldercapped>
+<nosecone>
+    <name>Nose cone</name>
+    <finish>normal</finish>
+    <material type="bulk" density="500.0">Basswood</material>
+    <length>0.22</length>
+    <thickness>0.002</thickness>
+    <shape>power</shape>
+    <shapeclipped>false</shapeclipped>
+    <shapeparameter>0.4</shapeparameter>
+    <aftradius>0.075</aftradius>
+    <aftshoulderradius>0.0</aftshoulderradius>
+    <aftshoulderlength>0.0</aftshoulderlength>
+    <aftshoulderthickness>0.0</aftshoulderthickness>
+    <aftshouldercapped>false</aftshouldercapped>
+</nosecone>
 ```
 A note about the `<shape>` tag: most of its values are the same as the field in the editor, except for power, parabolic, and Haak series. These are truncated as power, parabolic, and haack, respectively.
 ### 1.3.2 bodytube
 `<bodytube>`is defined by:
 ```xml
 <bodytube>
-<name>Body tube</name>
-<finish>normal</finish>
-<material type="bulk" density="680.0">Cardboard</material>
-<length>0.3</length>
-<thickness>0.002</thickness>
-<radius>auto</radius>
+    <name>Body tube</name>
+    <finish>normal</finish>
+    <material type="bulk" density="680.0">Cardboard</material>
+    <length>0.3</length>
+    <thickness>0.002</thickness>
+    <radius>auto</radius>
 ```
 ### 1.3.3 transition
 `<transition>` is defined by:
 ```xml 
 <transition>
-<name>Transition</name>
-<finish>normal</finish>
-<material type="bulk" density="500.0">Basswood</material>
-<length>0.11</length>
-<thickness>0.002</thickness>
-<shape>haack</shape>
-<shapeclipped>true</shapeclipped>
-<shapeparameter>0.3</shapeparameter>
-<foreradius>auto</foreradius>
-<aftradius>0.05</aftradius>
-<foreshoulderradius>0.0</foreshoulderradius>
-<foreshoulderlength>0.0</foreshoulderlength>
-<foreshoulderthickness>0.0</foreshoulderthickness>
-<foreshouldercapped>false</foreshouldercapped>
-<aftshoulderradius>0.0</aftshoulderradius>
-<aftshoulderlength>0.0</aftshoulderlength>
-<aftshoulderthickness>0.0</aftshoulderthickness>
-<aftshouldercapped>false</aftshouldercapped>
+    <name>Transition</name>
+    <finish>normal</finish>
+    <material type="bulk" density="500.0">Basswood</material>
+    <length>0.11</length>
+    <thickness>0.002</thickness>
+    <shape>haack</shape>
+    <shapeclipped>true</shapeclipped>
+    <shapeparameter>0.3</shapeparameter>
+    <foreradius>auto</foreradius>
+    <aftradius>0.05</aftradius>
+    <foreshoulderradius>0.0</foreshoulderradius>
+    <foreshoulderlength>0.0</foreshoulderlength>
+    <foreshoulderthickness>0.0</foreshoulderthickness>
+    <foreshouldercapped>false</foreshouldercapped>
+    <aftshoulderradius>0.0</aftshoulderradius>
+    <aftshoulderlength>0.0</aftshoulderlength>
+    <aftshoulderthickness>0.0</aftshoulderthickness>
+    <aftshouldercapped>false</aftshouldercapped>
 </transition>
 ```
 ### 1.3.4 freeformfinset
