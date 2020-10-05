@@ -47,6 +47,7 @@ Added component Appearances (decals & paint). Added configurable parameters to r
 Introduced with OpenRocket 15.03.
 
 Added simulation extensions and related configuration. Support for TubeFins.
+
 Component Listing
 ---------------------
 ## 1.1: High Level Tags / Meta tags
