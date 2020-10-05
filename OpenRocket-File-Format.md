@@ -126,24 +126,24 @@ A note about the `<shape>` tag: most of its values are the same as the field in 
 ### 1.3.4 freeformfinset
 ```xml
 <freeformfinset>
-                <name>Freeform fin set</name>
-                <position type="bottom">0.0</position>
-                <finish>normal</finish>
-                <material type="bulk" density="500.0">Basswood</material>
-                <fincount>5</fincount>
-                <rotation>0.0</rotation>
-                <thickness>0.003</thickness>
-                <crosssection>airfoil</crosssection>
-                <cant>0.0</cant>
-                <filletradius>0.0</filletradius>
-                <filletmaterial type="bulk" density="680.0">Cardboard</filletmaterial>
-                <finpoints>
-                  <point x="0.0" y="0.0"/>
-                  <point x="0.03882760416666667" y="0.056620833333333336"/>
-                  <point x="0.11000052083333334" y="0.05582708333333333"/>
-                  <point x="0.07951041666666667" y="0.0"/>
-                </finpoints>
-              </freeformfinset>
+    <name>Freeform fin set</name>
+    <position type="bottom">0.0</position>
+    <finish>normal</finish>
+    <material type="bulk" density="500.0">Basswood</material>
+    <fincount>5</fincount>
+    <rotation>0.0</rotation>
+    <thickness>0.003</thickness>
+    <crosssection>airfoil</crosssection>
+    <cant>0.0</cant>
+    <filletradius>0.0</filletradius>
+    <filletmaterial type="bulk" density="680.0">Cardboard</filletmaterial>
+    <finpoints>
+        <point x="0.0" y="0.0"/>
+        <point x="0.03882760416666667" y="0.056620833333333336"/>
+        <point x="0.11000052083333334" y="0.05582708333333333"/>
+        <point x="0.07951041666666667" y="0.0"/>
+     </finpoints>
+</freeformfinset>
 ```
 ### 1.3.5 trapezoidfinset
 ### 1.3.6 ellipticalfinset
