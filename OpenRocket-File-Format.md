@@ -146,6 +146,25 @@ A note about the `<shape>` tag: most of its values are the same as the field in 
 </freeformfinset>
 ```
 ### 1.3.5 trapezoidfinset
+```xml
+<trapezoidfinset>
+    <name>Trapezoidal fin set</name>
+    <position type="bottom">0.0</position>
+    <finish>normal</finish>
+    <material type="bulk" density="680.0">Cardboard</material>
+    <fincount>3</fincount>
+    <rotation>0.0</rotation>
+    <thickness>0.003</thickness>
+    <crosssection>square</crosssection>
+    <cant>0.0</cant>
+    <filletradius>0.0</filletradius>
+    <filletmaterial type="bulk" density="680.0">Cardboard</filletmaterial>
+    <rootchord>0.05</rootchord>
+    <tipchord>0.05</tipchord>
+    <sweeplength>0.025</sweeplength>
+    <height>0.03</height>
+</trapezoidfinset>
+```
 ### 1.3.6 ellipticalfinset
 ### 1.3.7 tubefinset
 ## 1.4: Simulation components
