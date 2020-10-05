@@ -61,7 +61,7 @@ Holds the name of the rocket in the tag's text, for example `<name>Name</name>`
 The tag's atributes are a `configid`, which appears to be a registry format key, and a bool regarding weather the particular configuration is the default.
 ### 1.1.5: referencetype
 Unsure as to what this does
-## 1.2: Rocket components
+## 1.2: Rocket groups
 ### 1.2.1: subcomponents
 `<subcompoents>` acts as the container for all compoents that are children of another component. The exeption being when it's only parent is `<rocket>`, then it is just a container for parts.
 ### 1.2.2: stage
@@ -85,7 +85,7 @@ All of the below parts must be contained in a `<subcomponents>` tag.
 <aftshoulderthickness>0.0</aftshoulderthickness>
 <aftshouldercapped>false</aftshouldercapped>
 ```
-A note about the `<shape>` tag: most of its values are the same as the field in the editor, exept for power, paraolic, and Haak series. These are truncated as power, parabolic, and haak, respectivley.
+A note about the `<shape>` tag: most of its values are the same as the field in the editor, except for power, parabolic, and Haak series. These are truncated as power, parabolic, and haack, respectively.
 ### 1.3.2 bodytube
 `<bodytube>`is defined by:
 ```xml
