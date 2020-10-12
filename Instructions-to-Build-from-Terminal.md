@@ -22,5 +22,5 @@ Running OpenRocket
 ------------------
 To start the software from the JAR file run:
 ```
-$ java -jar OpenRocket.jar
+$ java -jar swing/build/jar/OpenRocket.jar
 ```
