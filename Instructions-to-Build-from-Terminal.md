@@ -1,11 +1,12 @@
 Building OpenRocket
 -------------------
 
+1. Install git
 1. Install JDK 11 (OpenJDK 11 is probably the most popular).
-2. Install Apache Ant and add to your PATH.
-3. Git clone the code as you have done.
-4. cd into openrocket folder
-5. Type `ant` to build the project.
+1. Install Apache Ant and add to your PATH.
+1. Clone the git repository from github
+1. cd into the openrocket directory
+1. Type `ant` to build the project
 
 ```
 sudo apt-get install openjdk-11-jdk ant git 
