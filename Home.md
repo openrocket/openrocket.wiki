@@ -3,7 +3,6 @@ This is the wiki for OpenRocket, an open-source model rocket simulator.  The Ope
 The main web site for OpenRocket is http://www.openrocket.info
 
 ## OpenRocket Documentation
-* **[[User's Guide]]**
 * [Release Notes](http://openrocket.info/release_notes.html)
 * [[Feature Comparison]]
 * [[FAQ]]
