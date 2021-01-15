@@ -20,7 +20,7 @@ At the time of writing the orhelper module contains:
 * an `AbstractSimulationListener` class. This is essentially a python version of the `openrocket.simulation.listerners` class of the same name. You can extend this class to make your own python simulation listeners and receive callbacks from the openrocket simulation.
 * there is also a little wrapper class in there, `JIterator` which is for using java iterators as if they are python iterators.
 
-### Example 1 ([Simple plot.py](https://github.com/SilentSys/orhelper/blob/master/examples/simple_plot.py))
+### Example 1 ([simple_plot.py](https://github.com/SilentSys/orhelper/blob/master/examples/simple_plot.py))
 This is a simple example for plotting the flight of a rocket using matplotlib. A plot of altitude and vertical velocity vs time is generated, with annotations for various events much like the default plot in openrocket.
 
 In this example all the interaction with OpenRocket is done through various Orhelper methods. The orhelper.Helper class will from now on be referred to as orh.
