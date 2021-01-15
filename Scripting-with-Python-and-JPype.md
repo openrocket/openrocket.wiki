@@ -3,7 +3,7 @@ _**This method of interfacing with OpenRocket in not working well with newest ve
 Overview
 --------
 
-The ability to script openrocket and enhance it with user written code is an often discussed topic among the openrocket community. This article demonstrates one approach to the problem. Using python [http://python.org] and the jPype [http://jpype.sourceforge.net/] library it is possible to write external scripts which run outside of openrocket, but make use of openrocket much like any other python library.
+The ability to script openrocket and enhance it with user written code is an often discussed topic among the openrocket community. This article demonstrates one approach to the problem. Using [Python](http://python.org) and the [jPype](https://github.com/jpype-project/jpype) library it is possible to write external scripts which run outside of openrocket, but make use of openrocket much like any other python library.
 
 This approach provides a very rapid development environment for optimising rocket designs, enhancing and exploring the simulation. It is also probably the best approach if you are interested in making use of openrocket as part of something larger. An important advantage to this approach over something like embedded Jython scripting is that you have full access to all the python ecosystem, crucially numpy [http://numpy.scipy.org/], scipy [http://scipy.org], matplotlib [http://matplotlib.sourceforge.net] and other cpython only libraries. However, because scripts require external software they can not be integrated into a stand-alone openrocket distribution. Nevertheless, they do provide a nice way to prototype new openrocket features.
 
