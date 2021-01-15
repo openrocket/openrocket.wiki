@@ -8,7 +8,7 @@ The main web site and User wiki for OpenRocket is http://www.openrocket.info
 * [[FAQ]]
 * [[Tips]]
 * [[List of Useful Custom Expressions]]
-* [[Scripting with Python and JPype]]
+* [[Scripting with Python using orhelper]]
 * [Technical Documentation](http://openrocket.info/documentation.html)
 * [[Resources]]
 
