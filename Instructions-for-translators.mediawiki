@@ -1,0 +1,13 @@
+Both the OpenRocket software itself and the end-user documentation wiki site are multilingual.  Below you will find instructions for people willing to contribute to the translations.
+
+
+== Translating the documentation wiki pages ==
+
+Translation information for the OpenRocket wiki pages is located on the [http://wiki.openrocket.info/Instructions_for_translators OpenRocket end-user documentation] wiki.
+
+== Translating the software ==
+
+Boris du Reau currently manages the localization efforts of OpenRocket.  See the [http://openrocket.trans.free.fr/ OpenRocket localization site] for more info.
+
+
+'''Source(s):'''  [http://www.downloadranking.com  Instructions for translators]
