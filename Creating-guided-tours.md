@@ -18,27 +18,26 @@ Typically a tour will have a directory of its own, containing the tour definitio
 
 The tour definition file is a text file in UTF-8 encoding with the following format:
 
- ''#''
- ''# Any lines starting with a hash are comments.''
- ''#''
- 
- ''# First non-blank, non-comment line in the file is the title - this cannot contain HTML''
- **A sample tour**
- 
- ''# The lines before the first slide are the tour description''
- &lt;p&gt;This is the tour description.
- &lt;p&gt;It can contain multiple paragraphs using a simple HTML syntax.
- 
- 
- ''# Slides are started by containing an image name withing brackets''
- **<nowiki>[slide1.png]</nowiki>**
- &lt;p&gt;The description for the slide follows.  It can contain HTML marking such as **&lt;b&gt;bold&lt;/b&gt;**, **&lt;i&gt;italics&lt;/i&gt;**, &lt;sub&gt;subscripts&lt;/sub&gt; or &lt;sup&gt;superscripts&lt;/sup&gt;.
- &lt;p&gt;Each paragraph within the slide should be started with an HTML paragraph element.
- 
- ''# Next slide, please''
- **<nowiki>[slide2.jpg]</nowiki>**
- &lt;p&gt;Slide images can be either PNG or JPG.
- &lt;p&gt;Slides **&lt;a href="another_tour"&gt;**can even contain links**&lt;/a&gt;** to other tours.
+    #
+    # Any lines starting with a hash are comments.
+    #
+     
+    # First non-blank, non-comment line in the file is the title - this cannot contain HTML
+    A sample tour
+    
+    # The lines before the first slide are the tour description
+    <p>This is the tour description.
+    <p>It can contain multiple paragraphs using a simple HTML syntax.
+    
+    # Slides are started by containing an image name withing brackets
+    [slide1.png]
+    <p>The description for the slide follows.  It can contain HTML marking such as <b>bold</b>, <i>italics</i>, <sub>subscripts</sub> or <sup>superscripts</sup>.
+    <p>Each paragraph within the slide should be started with an HTML paragraph element.
+    
+    # Next slide, please
+    [slide2.jpg]
+    <p>Slide images can be either PNG or JPG.
+    <p>Slides <a href="another_tour">can even contain links</a> to other tours.
 
 The images are read from the same directory as the tour definition file.
 
@@ -54,7 +53,7 @@ For clarity, the localized screenshots should still be named as the base file wi
 
 ## Image management
 
-The screenshots often need to be resized suitably to the dialog size, and also to reduce their size.  In some cases modifications are made to the screenshots to highlight some details ([https://openrocket.svn.sourceforge.net/svnroot/openrocket/trunk/core/resources/datafiles/tours/introduction/main_window_top.jpg example]).
+The screenshots often need to be resized suitably to the dialog size, and also to reduce their size.  In some cases modifications are made to the screenshots to highlight some details ([example](https://github.com/openrocket/openrocket/blob/unstable/core/resources/datafiles/tours/introduction/main_window_top.jpg)).
 
 To preserve the original image and to make it easier to make updates later on, the source image can be saved to resources-src/, and automatically converted into the proper size for the slides.  The script resources-src/datafiles/tours/convert-images.sh performs the conversion automatically (but must be run separately).  It can convert PNG and JPEG images (named *.png and *.jpg) and Gimp layered image files (named *.xcf.gz).
 
