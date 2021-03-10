@@ -76,17 +76,17 @@ Log messages in openrocket are specified by one of six levels. You can specify w
 
 The error levels available are:
 
-: '''ERROR''' - Level for indicating a bug or error condition noticed in the software or JRE. No ERROR level events _should_ occur while running the program.
+**ERROR** - Level for indicating a bug or error condition noticed in the software or JRE. No ERROR level events _should_ occur while running the program.
 	
-: '''WARN''' - Level for indicating error conditions or atypical events that can occur during normal operation (errors while loading files, weird computation results etc).
+**WARN** - Level for indicating error conditions or atypical events that can occur during normal operation (errors while loading files, weird computation results etc).
 
-: '''USER''' - Level for logging user actions (adding and modifying components, running simulations etc).  A user action should be logged as soon as possible on this level.  The level is separate so that additional INFO messages won't purge user actions from a bounded log buffer.
+**USER** - Level for logging user actions (adding and modifying components, running simulations etc).  A user action should be logged as soon as possible on this level.  The level is separate so that additional INFO messages won't purge user actions from a bounded log buffer.
 
-: '''INFO''' - Level for indicating general level actions the software is performing and other notable events during execution (dialogs shown, simulations run etc)
+**INFO** - Level for indicating general level actions the software is performing and other notable events during execution (dialogs shown, simulations run etc)
 	
-: '''DEBUG''' - Level for indicating mid-results, outcomes of methods and other debugging information.  The data logged should be of value when analyzing error conditions and what has caused them.  Places that are called repeatedly during e.g. flight simulation should use the VBOSE level instead.
+**DEBUG** - Level for indicating mid-results, outcomes of methods and other debugging information.  The data logged should be of value when analyzing error conditions and what has caused them.  Places that are called repeatedly during e.g. flight simulation should use the VBOSE level instead.
 
-: '''VBOSE''' - Level of verbose debug logging to be used in areas which are called repeatedly, such as computational methods used in simulations.  This level is separated to allow filtering out the verbose logs generated during simulations, DnD etc. from the normal debug logs.
+**VBOSE** - Level of verbose debug logging to be used in areas which are called repeatedly, such as computational methods used in simulations.  This level is separated to allow filtering out the verbose logs generated during simulations, DnD etc. from the normal debug logs.
 
 In the code, the standard way to log errors is with 
  
