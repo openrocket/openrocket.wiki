@@ -1,6 +1,6 @@
 This page contains information on the inner workings of OpenRocket and is meant primarily for developers interested in developing OpenRocket.
 
-In addition to this page, information can be found in the [http://openrocket.sourceforge.net/documentation.html Technical documentation] chapter 5.
+In addition to this page, information can be found in the [Technical documentation](https://github.com/openrocket/openrocket/releases/download/OpenRocket_technical_documentation-v13.05/OpenRocket_technical_documentation-v13.05.pdf) chapter 5.
 
 ## Obtaining the source code
 
