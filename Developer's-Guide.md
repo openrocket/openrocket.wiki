@@ -90,11 +90,11 @@ The error levels available are:
 
 In the code, the standard way to log errors is with 
  
- log.verbose("Error message");
+` log.verbose("Error message");`
 
 where log is defined in each class as :
  
- private static final LogHelper log = Application.getLogger();
+` private static final LogHelper log = Application.getLogger();`
 
 ## Units used in OpenRocket
 
