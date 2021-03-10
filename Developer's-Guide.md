@@ -64,7 +64,7 @@ If you want to change the default logging that OpenRocket uses, you can create o
 
 To enable use of a LogBack configuration file, pass the JVM the following option during startup:
 
- -Dlogback.configurationFile=config/logback-stdout-level-error.xml 
+` -Dlogback.configurationFile=config/logback-stdout-level-error.xml `
 
 See the [LogBack configuration page](http://logback.qos.ch/manual/configuration.html) for more details. 
 
@@ -72,7 +72,7 @@ See the [LogBack configuration page](http://logback.qos.ch/manual/configuration.
 
 Log messages in openrocket are specified by one of six levels. You can specify which level of errors you want reported to standard out with a system property which you can add to your VM argument, e.g:
  
- -Dopenrocket.log.stdout=debug
+` -Dopenrocket.log.stdout=debug`
 
 The error levels available are:
 
