@@ -58,7 +58,7 @@ Often when writing code you know that something could be done better, but at the
 
 ### LogBack
 
-As of version 13.05, OpenRocket uses [http://logback.qos.ch/index.html LogBack] for logging.
+As of version 13.05, OpenRocket uses [LogBack](http://logback.qos.ch/index.html) for logging.
 
 If you want to change the default logging that OpenRocket uses, you can create or reuse a LogBack configuration file stored in openrocket/core/config. For example, you can use the logback-stdout-level-error.xml there which tells logback to log everything to stdout with logging level of Error (serious errors only).
 
@@ -66,7 +66,7 @@ To enable use of a LogBack configuration file, pass the JVM the following option
 
  -Dlogback.configurationFile=config/logback-stdout-level-error.xml 
 
-See the [http://logback.qos.ch/manual/configuration.html LogBack configuration page] for more details. 
+See the [LogBack configuration page](http://logback.qos.ch/manual/configuration.html) for more details. 
 
 ### Probably Obsolete Debugging Info
 
@@ -124,7 +124,7 @@ rocket structure is a simple tree-like structure of <tt>RocketComponents</tt>.
 All of the components are in the package <tt>.rocketcomponent</tt>.  A diagram
 of their hierarchy and a short explanation of each class is available
 in my thesis section 5.1
-(http://openrocket.sourceforge.net/documentation.html)
+[Documentation](http://openrocket.sourceforge.net/documentation.html)
 
 I've implemented a simple XML reading framework (based on SAX), which
 simplifies reading by assuming that XML elements can contain only
@@ -164,4 +164,4 @@ The OpenRocket native format uses the file extension *.ork.  It is an XML format
 
 Currently the file format is not documented other than as the reference implementation, and no XML schema exists.  This will hopefully change in the future.  See [[#Units used in OpenRocket]] for details on units.
 
-Every time the XML format changes, the file version number is increased.  This version number is not linked to the version of OpenRocket that created the file, but instead describes the file format.  Later versions of OpenRocket should attempt to store files in the oldest format that supports all the necessary features.  The changes in the format are described in the [http://openrocket.svn.sourceforge.net/viewvc/openrocket/trunk/fileformat.txt fileformat.txt file in SVN].
+Every time the XML format changes, the file version number is increased.  This version number is not linked to the version of OpenRocket that created the file, but instead describes the file format.  Later versions of OpenRocket should attempt to store files in the oldest format that supports all the necessary features.  The changes in the format are described in the [fileformat.txt](https://github.com/openrocket/openrocket/blob/unstable/core/fileformat.txt) file in Git.
