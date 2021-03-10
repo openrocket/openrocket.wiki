@@ -64,18 +64,18 @@ Images that originally are 50kB or less and have no significant modifications sh
 
 ## Testing the tours
 
-The easiest way to test tours during development is to [fetch the code from SVN using Eclipse](/Developer's Guide), add the tour files to the appropriate place and either run OpenRocket from Eclipse or by using the `run.sh`script.  Then select Help &rarr; Guided Tours.  Remember to add the new tour definition file to tours.txt!
+The easiest way to test tours during development is to [fetch the code from SVN using Eclipse](https://github.com/openrocket/openrocket/wiki/Developer%27s-Guide), add the tour files to the appropriate place and either run OpenRocket from Eclipse or by using the `run.sh` script.  Then select Help &rarr; Guided Tours.  Remember to add the new tour definition file to tours.txt!
 
 OpenRocket needs to be restarted every time changes are made to the tour files.
 
 
 ## Example tour files
 
-The tour definition file for the OpenRocket introduction is in SVN: [https://openrocket.svn.sourceforge.net/svnroot/openrocket/trunk/core/resources/datafiles/tours/introduction/introduction.tour resources/datafiles/tours/introduction/introduction.tour]
+The tour definition file for the OpenRocket introduction is in Git: [resources/datafiles/tours/introduction/introduction.tour](https://github.com/openrocket/openrocket/blob/unstable/core/resources/datafiles/tours/introduction/introduction.tour)
 
-The full directory with the images is: [https://openrocket.svn.sourceforge.net/svnroot/openrocket/trunk/core/resources/datafiles/tours/introduction/ resources/datafiles/tours/introduction/]
+The full directory with the images is: [resources/datafiles/tours/introduction/](https://github.com/openrocket/openrocket/tree/unstable/core/resources/datafiles/tours/introduction)
 
-The list of all tours is: [https://openrocket.svn.sourceforge.net/svnroot/openrocket/trunk/core/resources/datafiles/tours/tours.txt resources/datafiles/tours/tours.txt]
+The list of all tours is: [resources/datafiles/tours/tours.txt](https://github.com/openrocket/openrocket/blob/unstable/core/resources/datafiles/tours/tours.txt)
 
 
 ## Tour ideas
