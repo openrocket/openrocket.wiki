@@ -6,7 +6,7 @@ In addition to this page, information can be found in the [http://openrocket.sou
 
 OpenRocket is primarily developed using [Eclipse](http://www.eclipse.org/), and it's the recommended IDE for compatibility.  Developers are free to use other IDE's, but everything may not work out-of-the-box. At this writing (March, 2021), [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/) is also known to work well.
 
-The source code is hosted on [https://github.com/openrocket/openrocket/ GitHub].  You need either to install the [http://www.eclipse.org/egit/ EGit] plugin to Eclipse, or use some other Git client (for example the command-line client).
+The source code is hosted on [GitHub](https://github.com/openrocket/openrocket/).  You need either to install the [EGit](http://www.eclipse.org/egit/) plugin to Eclipse, or use some other Git client (for example the command-line client, or IntelliJ IDEA's built-in Git features).
 
 Using the command-line, the OpenRocket code can be retrieved by:
 
