@@ -162,6 +162,6 @@ preferences without needing separate handlers for them.
 
 The OpenRocket native format uses the file extension *.ork.  It is an XML format, which can optionally be compressed using GZIP.  (The extension *.ork.gz is also accepted by the dialogs, though plain .ork is recommended.)
 
-Currently the file format is not documented other than as the reference implementation, and no XML schema exists.  This will hopefully change in the future.  See [[#Units used in OpenRocket]] for details on units.
+Currently the file format is not documented other than as the reference implementation, and no XML schema exists.  This will hopefully change in the future.  See `#units-used-in-openrocket` for details on units.
 
 Every time the XML format changes, the file version number is increased.  This version number is not linked to the version of OpenRocket that created the file, but instead describes the file format.  Later versions of OpenRocket should attempt to store files in the oldest format that supports all the necessary features.  The changes in the format are described in the [fileformat.txt](https://github.com/openrocket/openrocket/blob/unstable/core/fileformat.txt) file in Git.
