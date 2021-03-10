@@ -1,12 +1,10 @@
-{{Access}}
-
 This page contains information on the inner workings of OpenRocket and is meant primarily for developers interested in developing OpenRocket.
 
 In addition to this page, information can be found in the [http://openrocket.sourceforge.net/documentation.html Technical documentation] chapter 5.
 
-== Obtaining the source code ==
+## Obtaining the source code
 
-OpenRocket is primarily developed using [http://www.eclipse.org/ Eclipse], and it's the recommended IDE for compatibility.  Developers are free to use other IDE's, but everything may not work out-of-the-box.
+OpenRocket is primarily developed using [Eclipse](http://www.eclipse.org/), and it's the recommended IDE for compatibility.  Developers are free to use other IDE's, but everything may not work out-of-the-box. At this writing (March, 2021), [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/) is also known to work well.
 
 The source code is hosted on [https://github.com/openrocket/openrocket/ GitHub].  You need either to install the [http://www.eclipse.org/egit/ EGit] plugin to Eclipse, or use some other Git client (for example the command-line client).
 
@@ -20,7 +18,7 @@ This [https://sourcespy.com/github/openrocketopenrocket/ sourcespy dashboard] pr
 
 '''Note:''' The source packages available on the OpenRocket web site (*.zip) are meant for building the application from source code, '''NOT''' for development purposes.  They do not contain all the project files etc 
 
-== Running OpenRocket from Eclipse (tested with Eclipse Luna and OpenRocket v15.03, September, 2015) ==
+## Running OpenRocket from Eclipse (tested with Eclipse Luna and OpenRocket v15.03, September, 2015) ##
 
 The following steps should get you up and running with OpenRocket source code: <br/>
 
@@ -47,7 +45,7 @@ The following steps should get you up and running with OpenRocket source code: <
 
 Finally, remember that help is available either in the OpenRocket forums or in the main developers list. Good Luck! <br/> <br/>
 
-== Marking TODO's ==
+## Marking TODO's
 
 Often when writing code you know that something could be done better, but at the moment is either impossible or unreasonable.  These are commonly marked with a TODO comment.  The following convension is used to mark the importance of different TODO's:
 
@@ -56,9 +54,9 @@ Often when writing code you know that something could be done better, but at the
 * <code>// TODO: MEDIUM: Some comment</code> <br> Something that would make the software better, but does not represent a problem as such.
 * <code>// TODO: LOW: Some comment</code> <br> Something that would be nice to do better in the future
 
-== Debugging ==
+## Debugging
 
-=== LogBack ===
+### LogBack
 
 As of version 13.05, OpenRocket uses [http://logback.qos.ch/index.html LogBack] for logging.
 
@@ -70,7 +68,7 @@ To enable use of a LogBack configuration file, pass the JVM the following option
 
 See the [http://logback.qos.ch/manual/configuration.html LogBack configuration page] for more details. 
 
-=== Probably Obsolete Debugging Info ===
+### Probably Obsolete Debugging Info
 
 Log messages in openrocket are specified by one of six levels. You can specify which level of errors you want reported to standard out with a system property which you can add to your VM argument, e.g:
  
@@ -98,7 +96,7 @@ where log is defined in each class as :
  
  private static final LogHelper log = Application.getLogger();
 
-== Units used in OpenRocket ==
+## Units used in OpenRocket
 
 OpenRocket always uses internally pure SI units.  For example all rocket dimensions and flight distances are in meters, all masses are in kilograms, density is in kg/m³, temperature is in Kelvin etc.  This convention is also used when storing the design in the OpenRocket format.
 
@@ -108,7 +106,7 @@ The only exception to this rule is angles:
 
 When displaying measures to the user, the values are converted into the preferred units of the user.  This is performed using classes in the package <tt>net.sf.openrocket.unit</tt>.  The <tt>Unit</tt> class represents a single unit and it includes methods for converting between that unit and SI units in addition to creating a string representation with a suitable amount of decimals.  A <tt>UnitGroup</tt> describes a measurable quantity such as temperature and contains the units available for that quantity, such as Celcius, Fahrenheit and Kelvin.
 
-== Rocket design loading and saving ==
+## Rocket design loading and saving
 
 ''(This section is based on email correspondence)''
 
@@ -160,7 +158,7 @@ boilerplate code to be able to define most of the rocket structure
 preferences without needing separate handlers for them.
 
 
-=== The OpenRocket format (*.ork) ===
+### The OpenRocket format (*.ork)
 
 The OpenRocket native format uses the file extension *.ork.  It is an XML format, which can optionally be compressed using GZIP.  (The extension *.ork.gz is also accepted by the dialogs, though plain .ork is recommended.)
 
