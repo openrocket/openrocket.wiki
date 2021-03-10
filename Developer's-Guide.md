@@ -108,7 +108,7 @@ When displaying measures to the user, the values are converted into the preferre
 
 ## Rocket design loading and saving
 
-''(This section is based on email correspondence)''
+_(This section is based on email correspondence)_
 
 
 All file reading/writing is performed in the package
