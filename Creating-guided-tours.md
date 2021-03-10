@@ -64,7 +64,7 @@ Images that originally are 50kB or less and have no significant modifications sh
 
 ## Testing the tours
 
-The easiest way to test tours during development is to [[Developer's Guide|fetch the code from SVN using Eclipse]], add the tour files to the appropriate place and either run OpenRocket from Eclipse or by using the <tt>run.sh</tt> script.  Then select Help &rarr; Guided Tours.  Remember to add the new tour definition file to tours.txt!
+The easiest way to test tours during development is to [fetch the code from SVN using Eclipse](/Developer's Guide), add the tour files to the appropriate place and either run OpenRocket from Eclipse or by using the `run.sh`script.  Then select Help &rarr; Guided Tours.  Remember to add the new tour definition file to tours.txt!
 
 OpenRocket needs to be restarted every time changes are made to the tour files.
 
