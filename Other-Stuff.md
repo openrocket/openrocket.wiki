@@ -1,3 +1,0 @@
-Adding motors to the database, motor and design sources, anything else that doesn't fit in elsewhere...
-
-The title of this chapter desperately needs changing to something better when we know what other content will be going in it.
