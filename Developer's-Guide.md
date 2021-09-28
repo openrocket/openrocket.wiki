@@ -96,6 +96,32 @@ where log is defined in each class as :
  
 ` private static final LogHelper log = Application.getLogger();`
 
+## Posting solutions for issues
+Developing OpenRocket is a group effort, and with any group effort that doesn't want to end up in confusion, inefficiency and errors, you need management and some good ol' GitHub etiquette.
+
+Whenever a user encounters a problem, he/she/they should post it as [an issue](https://github.com/openrocket/openrocket/issues). If you as a developer want to work on an issue, you should first communicate that you want to work on that issue. This can be done by commenting on the issue something like 'I would like to work on this issue'. This ensures that no more than one person works on a given issue. See, less confusion and more efficiency!
+
+Before doing any programming, you need to prepare your git-environment on your computer. First you need to fork the official OpenRocket-repository to your account. If done correctly, you should see the forked OpenRocket-repository when you go to your GitHub-account. Now you have to clone your own OpenRocket-repository to your computer. Now you have your very own version of the OpenRocket-repo on your computer in which you can play around.
+
+Next, you need to create a new branch of the repo that corresponds to the issue that you wish to solve. Give that branch a meaningful name, for example a branch for fixing issue #123 should be called 'issue-123'. Creating the branch could thus be made through command line (make sure that you're in the 'openrocket'-directory):
+`git checkout -b issue-123`
+This command automatically creates branch 'issue-123' and switches to that new branch.
+
+Now you can unleash your wildest dreams onto the code.
+
+_GitHub etiquette 1:_ make use of atomic commits. This means: don't fix 10 different issues and cram them in one commit. Split up commits into smaller commits that fix only one issue/feature. For example: I fixed an issue where a button would be displayed as red instead of blue, but I also found that there was a typo in a text somewhere else. Then put the button-fix in a separate commit, give it an appropriate name, and put the typo-fix in another commit. Atomic commits make it much easier for code reviewers to review the code changes.
+
+_GitHub etiquette 2:_ good naming convention of a commit is in the form of '[fixes #<issue-no>] <commit-info>'. Take the example of fixing the red button from issue #123: '[fixes #123] Display red button as blue'. Mentioning 'fixes #123' will also automatically link your pull request to the corresponding issue.
+
+Right, you've dug into the codebase, found that one nasty line that caused all your troubles and fixed it. It is now time to push your code and create a pull request of the branch from your own repository to the official repository. As your PR (Pull Request) text, it is good to have the following structure:
+1. Explain briefly which issue that you are trying to solve, e.g. 'This PR solves #123 in which buttons were displayed as red instead of blue'
+2. Next explain what the underlying issue was, e.g. 'The problem was that by default Java swing displays buttons as red.'
+3. Next is how you fixed the issue, e.g. 'Fixed it by overriding the default button color to blue'
+4. Finally, for other people to test your code, it is good to include a jar file of your fixed OpenRocket. This can be done using ant (more info [here](https://github.com/openrocket/openrocket/wiki/Instructions-to-Build-from-Terminal)). You can upload this jar-file to e.g. Dropbox or Google Drive and include it in your PR, e.g. 'Here is a jar file for testing: <link>' or if you're really GitHub-savvy, you can add a hyperlink to the 'jar file'-text.
+If necessary, you can also include information on how to recreate the original issue so that testers can check whether your code solved the issue. If needed, you can also included information about the expected behavior so that others know what your solution should do.
+
+An example PR is [#979](https://github.com/openrocket/openrocket/pull/979).
+
 ## Units used in OpenRocket
 
 OpenRocket always uses internally pure SI units.  For example all rocket dimensions and flight distances are in meters, all masses are in kilograms, density is in kg/m³, temperature is in Kelvin etc.  This convention is also used when storing the design in the OpenRocket format.
@@ -105,6 +131,7 @@ The only exception to this rule is angles:
 * Latitude and longitude of the launch site are represented in degrees both internally and externally.
 
 When displaying measures to the user, the values are converted into the preferred units of the user.  This is performed using classes in the package <tt>net.sf.openrocket.unit</tt>.  The <tt>Unit</tt> class represents a single unit and it includes methods for converting between that unit and SI units in addition to creating a string representation with a suitable amount of decimals.  A <tt>UnitGroup</tt> describes a measurable quantity such as temperature and contains the units available for that quantity, such as Celcius, Fahrenheit and Kelvin.
+
 
 ## Rocket design loading and saving
 
