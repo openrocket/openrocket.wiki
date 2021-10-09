@@ -192,3 +192,10 @@ The OpenRocket native format uses the file extension *.ork.  It is an XML format
 Currently the file format is not documented other than as the reference implementation, and no XML schema exists.  This will hopefully change in the future.  See [Units Used in OpenRocket](#units-used-in-openrocket) for details on units.
 
 Every time the XML format changes, the file version number is increased.  This version number is not linked to the version of OpenRocket that created the file, but instead describes the file format.  Later versions of OpenRocket should attempt to store files in the oldest format that supports all the necessary features.  The changes in the format are described in the [fileformat.txt](https://github.com/openrocket/openrocket/blob/unstable/core/fileformat.txt) file in Git.
+
+## Updating motor database
+OR uses Thrustcurves.org for its thrustcurves/motors. Fetching this data is as of the writing of this documentation done manually using ant. To update the thrustcurves, simply run the following terminal command from the '[core](https://github.com/openrocket/openrocket/tree/unstable/core)' directory:
+
+`ant serialize-motors`
+
+This will fetch all the data and cache it inside '[core/resources/datafiles/thrustcurves/thrustcurves.ser](https://github.com/openrocket/openrocket/blob/unstable/core/resources/datafiles/thrustcurves/thrustcurves.ser)'. You can then simply make a pull request of the thrustcurves.ser-file to implement the changes into OR.
