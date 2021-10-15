@@ -111,7 +111,7 @@ Now you can unleash your wildest dreams onto the code.
 
 _GitHub etiquette 1:_ make use of atomic commits. This means: don't fix 10 different issues and cram them in one commit. Split up commits into smaller commits that fix only one issue/feature. For example: I fixed an issue where a button would be displayed as red instead of blue, but I also found that there was a typo in a text somewhere else. Then put the button-fix in a separate commit, give it an appropriate name, and put the typo-fix in another commit. Atomic commits make it much easier for code reviewers to review the code changes.
 
-_GitHub etiquette 2:_ good naming convention of a commit is in the form of '[fixes #<issue-no>] <commit-info>'. Take the example of fixing the red button from issue #123: '[fixes #123] Display red button as blue'. Mentioning 'fixes #123' will also automatically link your pull request to the corresponding issue.
+_GitHub etiquette 2:_ good naming convention of a commit is in the form of '[#<issue-no>] <commit-info>'. Take the example of fixing the red button from issue #123: '[#123] Display red button as blue'. Mentioning '#123' will also automatically link your pull request to the corresponding issue.
 
 Right, you've dug into the codebase, found that one nasty line that caused all your troubles and fixed it. It is now time to push your code and create a pull request of the branch from your own repository to the official repository. As your PR (Pull Request) text, it is good to have the following structure:
 1. Explain briefly which issue that you are trying to solve, e.g. 'This PR solves #123 in which buttons were displayed as red instead of blue'
