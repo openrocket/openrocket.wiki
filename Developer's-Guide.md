@@ -199,3 +199,16 @@ OR uses Thrustcurves.org for its thrustcurves/motors. Fetching this data is as o
 `ant serialize-motors`
 
 This will fetch all the data and cache it inside '[core/resources/datafiles/thrustcurves/thrustcurves.ser](https://github.com/openrocket/openrocket/blob/unstable/core/resources/datafiles/thrustcurves/thrustcurves.ser)'. You can then simply make a pull request of the thrustcurves.ser-file to implement the changes into OR.
+
+## Adding new libraries
+Libraries are located in a dedicated lib directory in the Core and Swing module. To add a new library, just put the JAR of the library you want to include in the lib-folder of the module that you want to use the library in. E.g. if I have a JAR-file 'commonmark-0.18.1.jar' for the commonmark-java library that I would like to use in a Java class in the Core module, then put the JAR-file in /core/lib.
+
+If you use IntelliJ as an IDE, you can also generate the JAR-file if you only have the Maven-code of your library. Just go to File > Project Structure, then under Modules select the module that you want the library to be in, hit the '+'-button, 'Library > From Maven', look up 'commonmark', select the right maven dependency in the dropdown menu and then check 'Download to' and as file path direct to your local core/lib or swing/lib folder.
+
+Now you still need to link the JAR library to the project. Add the classpathentry in the core/.classpath or swing/.classpath. E.g. for the commonmark library in the core module, add this line to core/.classpath: <classpathentry kind="lib" path="lib/commonmark-0.18.1.jar"/>. Also add this dependency to swing/.classpath with <classpathentry kind="lib" path="/OpenRocket Core/lib/commonmark-0.18.1.jar"/>.
+
+If you use IntelliJ and did not add the library using the Project Structure as mentioned above, also include the necessary info in 'core/OpenRocket Core.iml'.
+
+Finally, we still need to update swing/build.xml to include the library for when we build the project into a JAR. For the commonmark-library, include the line <zipfileset src="${core.dir}/lib/commonmark-0.18.1.jar"/>.
+
+_Note: using externalized lib-folders with JAR-file libraries is an archaic way of library management. If you would like to help in porting OR's libraries to Maven or Gradle, be my guest!_
