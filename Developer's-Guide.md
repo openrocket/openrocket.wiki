@@ -16,6 +16,12 @@ $ git clone git://github.com/openrocket/openrocket.git
 
 This [sourcespy dashboard](https://sourcespy.com/github/openrocketopenrocket/) provides a high level overview of architecture, build process and dependencies of the project. It describes Ant [tasks and dependencies](https://sourcespy.com/github/openrocketopenrocket/xx-otasks-.html), structure of [UI classes](https://sourcespy.com/github/openrocketopenrocket/xx-ouiswing-.html),  and other components of the system.
 
+OR also uses [dbcook's component database repo](https://github.com/dbcook/openrocket-database) as a submodule. To initialize the submodule in your local OR repo, run the following commands from the openrocket root directory:
+<pre>
+$ git submodule init
+$ git submodule update
+</pre>
+
 **Note:** The source packages available on the OpenRocket web site (*.zip) are meant for building the application from source code, **NOT** for development purposes.  They do not contain all the project files etc.
 
 ## Running OpenRocket from Eclipse (tested with Eclipse Luna and OpenRocket v15.03, September, 2015) ##
