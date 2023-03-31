@@ -8,6 +8,7 @@ This is the Development wiki for OpenRocket, an open-source model rocket simulat
 * [[Release Process]]
 * [[Instructions to build from terminal]]
 * [[Instructions for running unit tests]]
+* [[Command line arguments]]
 * New feature discussion pages:
   * [[Feature wishlist]]
   * [[Component databases]]
