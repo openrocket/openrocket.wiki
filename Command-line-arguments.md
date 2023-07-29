@@ -3,14 +3,14 @@ You can run the JAR file with the following command line arguments:
 | ------------- | ------------- |
 | -Dopenrocket.debug  | Start OpenRocket with extra debugging tools  |
 | -Dopenrocket.debug.prefs  | Use debugging preferences  |
-| -Dopenrocket.debug.bugurl <url: String>  | Provide a URL that redirects you to bug reporting  |
-| -Dopenrocket.debug.updateurl <url: String>  | Set the URL used in the software updater  |
+| -Dopenrocket.debug.bugurl={url: String}  | Provide a URL that redirects you to bug reporting  |
+| -Dopenrocket.debug.updateurl={url: String}  | Set the URL used in the software updater  |
 | -Duser.home={dir: String}  | Set the home directory used by OpenRocket |
 | -Dos.name | Set the current operating system |
 | -Dopenrocket.airstart.altitude  |  Set the airstart altitude |
 | -Dopenrocket.debug.safetycheck  | Whether to use additional safety checks  |
-| -Dopenrocket.debug.coordinatecount <count: int>  |  For debugging, will print a line after <count> coordinate instantiations |
-| -Dopenrocket.debug.quaternioncount <count: int>  |  For debugging, will print a line after <count> quaternion instantiations |
+| -Dopenrocket.debug.coordinatecount={count: int}  |  For debugging, will print a line after <count> coordinate instantiations |
+| -Dopenrocket.debug.quaternioncount={count: int}  |  For debugging, will print a line after <count> quaternion instantiations |
 | -Dopenrocket.3d.disable  | Allows you to disabled the 3D view if the program won't start because of it |
 | -Dopenrocket.debug.motordigest  | *?*  |
 | -Dopenrocket.preseteditor.fileMenu  |  Activate an experimental preset editor window |
