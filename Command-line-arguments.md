@@ -20,6 +20,8 @@ You can run the JAR file with the following command line arguments:
 | -Dopenrocket.ignore-jre | Whether to ignore checking the JRE version at startup |
 | ... | ... |
 
-Run as `java -jar -D<argument> OpenRocket.jar`
+Run as `java -D{argument}={value} -jar OpenRocket.jar`
+
+or simply `java -D{argument} -jar OpenRocket.jar` when no value is required.
 
 Note: in the codebase, search for `System.getProperty(...)` to search for uses of the different arguments, e.g. `System.getProperty("openrocket.debug")`.
