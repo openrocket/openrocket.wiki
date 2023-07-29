@@ -5,7 +5,7 @@ You can run the JAR file with the following command line arguments:
 | -Dopenrocket.debug.prefs  | Use debugging preferences  |
 | -Dopenrocket.debug.bugurl <url: String>  | Provide a URL that redirects you to bug reporting  |
 | -Dopenrocket.debug.updateurl <url: String>  | Set the URL used in the software updater  |
-| -Duser.home <dir: String>  | Set the home directory used by OpenRocket |
+| -Duser.home={dir: String}  | Set the home directory used by OpenRocket |
 | -Dos.name | Set the current operating system |
 | -Dopenrocket.airstart.altitude  |  Set the airstart altitude |
 | -Dopenrocket.debug.safetycheck  | Whether to use additional safety checks  |
@@ -18,10 +18,17 @@ You can run the JAR file with the following command line arguments:
 | -Duser.country | Set the user country |
 | -Djava.version | Set the Java version |
 | -Dopenrocket.ignore-jre | Whether to ignore checking the JRE version at startup |
+| -Dopenrocket.laf={theme}| Set the UI theme (choices are 'LIGHT' or 'DARK')
 | ... | ... |
 
 Run as `java -D{argument}={value} -jar OpenRocket.jar`
 
 or simply `java -D{argument} -jar OpenRocket.jar` when no value is required.
+
+For instance to set the UI Theme to light:
+```Java
+java -Dopenrocket.laf=LIGHT -jar OpenRocket.jar
+
+```
 
 Note: in the codebase, search for `System.getProperty(...)` to search for uses of the different arguments, e.g. `System.getProperty("openrocket.debug")`.
