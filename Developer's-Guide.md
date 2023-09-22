@@ -21,16 +21,17 @@ A second development environment is a combination of the command line and a text
 #### Obtaining the source code using the command line
 
 To obtain the source code from the command line, type
-<pre>
+
+```
 $ git clone git://github.com/openrocket/openrocket.git
-</pre>
+```
 
 OR also uses dbcook's component database repo](https://github.com/dbcook/openrocket-database) as a submodule. To initialize the submodule in your local OR repo, run the following commands from your OR root directory:
 
-<pre>
+```
 $ git submodule init
 $ git submodule update
-</pre>
+```
 
 **Note:** The source packages available on the OpenRocket web site (*.zip) are meant for building the application from source code, **NOT** for development purposes.  They do not contain all the project files etc.
 
@@ -38,17 +39,27 @@ $ git submodule update
 
 OR uses the <tt>ant</tt> build system.  The most import build targets are
 
-<tt>$ ant</tt> _Compiles any necessary source files, and builds the jar file_  
-<tt>$ ant clean</tt> _Deletes any artifacts of a previous compilation_  
-<tt>$ ant unittest</tt> _Runs the unit test suite_
+| Command | Purpose |
+| ------- | ------- |
+| `$ ant` | _Compiles any necessary source files, and builds the jar file_ |
+| `$ ant clean` | _Deletes any artifacts of a previous compilation_ |
+| `$ ant unittest` | _Runs the unit test suite_ |
 
 In addition, it is sometimes necessary to refresh OR's motor database from [thrustcurve](https://www.thrustcurve.org/) (this is only necessary when [thrustcurve](https://www.thrustcurve.org/) has been updated, or when debugging the thrust curve download code)  
-<tt>$ ant serialize-motors</tt> _updates the motor database_
+
+```
+$ ant serialize-motors  
+```
 
 #### Execution
-<pre>
+
+In order to execute OR from the command line, give the command  
+
+```
 $ java -jar swing/build/jar/OpenRocket.jar
-</pre>
+```
+
+More command line options can be used to generate execution logs (see below).
 
 ### Eclipse
 
@@ -99,7 +110,7 @@ See the [LogBack configuration page](http://logback.qos.ch/manual/configuration.
 
 ### Log Levels
 
-Log messages in openrocket are specified by one of six levels. You can specify which level of errors you want reported to standard out with a system property which you can add to your VM argument, e.g:
+Log messages in OR are specified by one of six levels. You can specify which level of errors you want reported to standard out with a system property which you can add to your VM argument, e.g:
  
 ` -Dopenrocket.log.stdout=debug`
 
@@ -117,23 +128,44 @@ The error levels available are:
 
 **VBOSE** - Level of verbose debug logging to be used in areas which are called repeatedly, such as computational methods used in simulations.  This level is separated to allow filtering out the verbose logs generated during simulations, DnD etc. from the normal debug logs.
 
-In the code, the standard way to log errors is with 
+### Writing to the Log
+
+In the code, the standard way to enter a log entry is with
  
-` log.verbose("Error message");`
+```
+log.verbose("Message");
+```
 
 where log is defined in each class as :
  
-` private static final LogHelper log = Application.getLogger();`
+`private static final Logger log = LoggerFactory.getLogger(`_classname_`.class);`
 
-## Posting solutions for issues
+The logging methods, and their correspondence to the log levels, are
+
+| Method | Level |
+| ------ | ----- |
+| `log.error()` | **ERROR** |
+| `log.warn()` | **WARN** |
+| `log.info()` | **INFO** |
+| `log.debug()` | **DEBUG** |
+| `log.trace()` | **VBOSE** |
+
+_Yes, the list of logging levels above includes a **USER** level which does not appear in this table.  I can't find
+any use of the expected `log.user()` call in the code_
+
+
+## Contributing Code to OpenRocket
+
 Developing OpenRocket is a group effort, and with any group effort that doesn't want to end up in confusion, inefficiency and errors, you need management and some good ol' GitHub etiquette.
 
 Whenever a user encounters a problem, he/she/they should post it as [an issue](https://github.com/openrocket/openrocket/issues). If you as a developer want to work on an issue, you should first communicate that you want to work on that issue. This can be done by commenting on the issue something like 'I would like to work on this issue'. This ensures that no more than one person works on a given issue. See, less confusion and more efficiency!
 
-Before doing any programming, you need to prepare your git-environment on your computer. First you need to fork the official OpenRocket-repository to your account. If done correctly, you should see the forked OpenRocket-repository when you go to your GitHub-account. Now you have to clone your own OpenRocket-repository to your computer. Now you have your very own version of the OpenRocket-repo on your computer in which you can play around.
+Before doing any programming, you need to prepare your git-environment on your computer. First you need to fork the official OpenRocket-repository to your account as described above. If done correctly, you should see the forked OpenRocket-repository when you go to your GitHub-account. Now you have to clone your own OpenRocket-repository to your computer. Now you have your very own version of the OpenRocket-repo on your computer in which you can play around.
 
 Next, you need to create a new branch of the repo that corresponds to the issue that you wish to solve. Give that branch a meaningful name, for example a branch for fixing issue #123 should be called 'issue-123'. Creating the branch could thus be made through command line (make sure that you're in the 'openrocket'-directory):
-`git checkout -b issue-123`
+
+```$ git checkout -b issue-123```
+
 This command automatically creates branch 'issue-123' and switches to that new branch.
 
 Now you can unleash your wildest dreams onto the code.
@@ -216,7 +248,7 @@ preferences without needing separate handlers for them.
 
 ### The OpenRocket format (*.ork)
 
-The OpenRocket native format uses the file extension *.ork.  It is an XML format, which can optionally be compressed using GZIP.  (The extension *.ork.gz is also accepted by the dialogs, though plain .ork is recommended.)
+The OpenRocket native format uses the file extension *.ork.  It is an XML format file combined with any needed graphics files, contained in a Zip archive.
 
 Currently the file format is not documented other than as the reference implementation, and no XML schema exists.  This will hopefully change in the future.  See [Units Used in OpenRocket](#units-used-in-openrocket) for details on units.
 
@@ -225,7 +257,7 @@ Every time the XML format changes, the file version number is increased.  This v
 ## Updating motor database
 OR uses Thrustcurves.org for its thrustcurves/motors. Fetching this data is as of the writing of this documentation done manually using ant. To update the thrustcurves, simply run the following terminal command from the '[core](https://github.com/openrocket/openrocket/tree/unstable/core)' directory:
 
-`ant serialize-motors`
+`$ ant serialize-motors`
 
 This will fetch all the data and cache it inside '[core/resources/datafiles/thrustcurves/thrustcurves.ser](https://github.com/openrocket/openrocket/blob/unstable/core/resources/datafiles/thrustcurves/thrustcurves.ser)'. You can then simply make a pull request of the thrustcurves.ser-file to implement the changes into OR.
 
