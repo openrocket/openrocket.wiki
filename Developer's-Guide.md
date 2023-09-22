@@ -4,25 +4,57 @@ In addition to this page, information can be found in the [Technical documentati
 
 ## Obtaining the source code
 
-OpenRocket is primarily developed using [Eclipse](http://www.eclipse.org/), and it's the recommended IDE for compatibility.  Developers are free to use other IDE's, but everything may not work out-of-the-box. At this writing (March, 2021), [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/) is also known to work well.
+OR is hosted on [GitHub](https://github.com/openrocket/openrocket/). You will need to clone the repository into your own workspace, using whatever git client is appropriate for your development environment (see below).
 
-The source code is hosted on [GitHub](https://github.com/openrocket/openrocket/).  You need either to install the [EGit](http://www.eclipse.org/egit/) plugin to Eclipse, or use some other Git client (for example the command-line client, or IntelliJ IDEA's built-in Git features).
+The [sourcespy dashboard](https://sourcespy.com/github/openrocketopenrocket/) provides a high level overview of architecture, build process and dependencies of the project. It describes Ant [tasks and dependencies](https://sourcespy.com/github/openrocketopenrocket/xx-otasks-.html), structure of [UI classes](https://sourcespy.com/github/openrocketopenrocket/xx-ouiswing-.html),  and other components of the system.
 
-Using the command-line, the OpenRocket code can be retrieved by:
+## Development Environments
 
+### IntelliJ IDEA
+
+At this writing (September 2023) most development is taking place using  [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/)
+
+### Command Line and Editors
+
+A second development environment is a combination of the command line and a text editor.
+
+#### Obtaining the source code using the command line
+
+To obtain the source code from the command line, type
 <pre>
 $ git clone git://github.com/openrocket/openrocket.git
 </pre>
 
-This [sourcespy dashboard](https://sourcespy.com/github/openrocketopenrocket/) provides a high level overview of architecture, build process and dependencies of the project. It describes Ant [tasks and dependencies](https://sourcespy.com/github/openrocketopenrocket/xx-otasks-.html), structure of [UI classes](https://sourcespy.com/github/openrocketopenrocket/xx-ouiswing-.html),  and other components of the system.
+OR also uses dbcook's component database repo](https://github.com/dbcook/openrocket-database) as a submodule. To initialize the submodule in your local OR repo, run the following commands from your OR root directory:
 
-OR also uses [dbcook's component database repo](https://github.com/dbcook/openrocket-database) as a submodule. To initialize the submodule in your local OR repo, run the following commands from the openrocket root directory:
 <pre>
 $ git submodule init
 $ git submodule update
 </pre>
 
 **Note:** The source packages available on the OpenRocket web site (*.zip) are meant for building the application from source code, **NOT** for development purposes.  They do not contain all the project files etc.
+
+#### Compilation
+
+OR uses the <tt>ant</tt> build system.  The most import build targets are
+
+<tt>$ ant</tt> _Compiles any necessary source files, and builds the jar file_  
+<tt>$ ant clean</tt> _Deletes any artifacts of a previous compilation_  
+<tt>$ ant unittest</tt> _Runs the unit test suite_
+
+In addition, it is sometimes necessary to refresh OR's motor database from [thrustcurve](https://www.thrustcurve.org/) (this is only necessary when [thrustcurve](https://www.thrustcurve.org/) has been updated, or when debugging the thrust curve download code)  
+<tt>$ ant serialize-motors</tt> _updates the motor database_
+
+#### Execution
+<pre>
+$ java -jar swing/build/jar/OpenRocket.jar
+</pre>
+
+### Eclipse
+
+At one time, [Eclipse](http://www.eclipse.org/) was the standard development environment for OR. While the following documentation is still provided for those who want to make use of it, in recent years our users have found setting up an Eclipse IDE for use with OR to be very challenging.
+
+To obtain the source code from within Eclipse, you will need install the [EGit](http://www.eclipse.org/egit/) plugin to Eclipse.
 
 ## Running OpenRocket from Eclipse (tested with Eclipse Luna and OpenRocket v15.03, September, 2015) ##
 
@@ -64,7 +96,7 @@ Often when writing code you know that something could be done better, but at the
 
 ### LogBack
 
-As of version 13.05, OpenRocket uses [LogBack](http://logback.qos.ch/index.html) for logging.
+OpenRocket uses [LogBack](http://logback.qos.ch/index.html) for logging.
 
 If you want to change the default logging that OpenRocket uses, you can create or reuse a LogBack configuration file stored in openrocket/core/config. For example, you can use the logback-stdout-level-error.xml there which tells logback to log everything to stdout with logging level of Error (serious errors only).
 
@@ -74,7 +106,7 @@ To enable use of a LogBack configuration file, pass the JVM the following option
 
 See the [LogBack configuration page](http://logback.qos.ch/manual/configuration.html) for more details. 
 
-### Probably Obsolete Debugging Info
+### Log Levels
 
 Log messages in openrocket are specified by one of six levels. You can specify which level of errors you want reported to standard out with a system property which you can add to your VM argument, e.g:
  
