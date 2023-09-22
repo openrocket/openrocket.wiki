@@ -56,7 +56,7 @@ At one time, [Eclipse](http://www.eclipse.org/) was the standard development env
 
 To obtain the source code from within Eclipse, you will need install the [EGit](http://www.eclipse.org/egit/) plugin to Eclipse.
 
-## Running OpenRocket from Eclipse (tested with Eclipse Luna and OpenRocket v15.03, September, 2015) ##
+#### Running OpenRocket from Eclipse (tested with Eclipse Luna and OpenRocket v15.03, September, 2015) ##
 
 The following steps should get you up and running with OpenRocket source code: <br/>
 
