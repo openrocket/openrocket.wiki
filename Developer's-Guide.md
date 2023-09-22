@@ -26,7 +26,7 @@ To obtain the source code from the command line, type
 $ git clone git://github.com/openrocket/openrocket.git
 ```
 
-OR also uses dbcook's component database repo](https://github.com/dbcook/openrocket-database) as a submodule. To initialize the submodule in your local OR repo, run the following commands from your OR root directory:
+OR also uses dbcook's component database repo (https://github.com/dbcook/openrocket-database) as a submodule. To initialize the submodule in your local OR repo, run the following commands from your OR root directory:
 
 ```
 $ git submodule init
