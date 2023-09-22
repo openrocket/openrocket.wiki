@@ -83,15 +83,6 @@ The following steps should get you up and running with OpenRocket source code: <
 
 Finally, remember that help is available either in the OpenRocket forums or in the main developers list. Good Luck! <br/> <br/>
 
-## Marking TODO's
-
-Often when writing code you know that something could be done better, but at the moment is either impossible or unreasonable.  These are commonly marked with a TODO comment.  The following convension is used to mark the importance of different TODO's:
-
-* <code>// TODO: CRITICAL: Some comment</code> <br> A bug or something that is not yet implemented, and must be corrected before any release is made.  The Ant build script checks for these and prevents building if such a comment is found.
-* <code>// TODO: HIGH: Some comment</code> <br> An important issue that should be looked into within this or the next major release.
-* <code>// TODO: MEDIUM: Some comment</code> <br> Something that would make the software better, but does not represent a problem as such.
-* <code>// TODO: LOW: Some comment</code> <br> Something that would be nice to do better in the future
-
 ## Debugging
 
 ### LogBack
