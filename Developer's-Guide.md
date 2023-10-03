@@ -63,7 +63,7 @@ More command line options can be used to generate execution logs (see below).
 
 ### Eclipse
 
-At one time, [Eclipse](http://www.eclipse.org/) was the standard development environment for OR. While the following documentation is still provided for those who want to make use of it, in recent years our users have found setting up an Eclipse IDE for use with OR to be very challenging.
+At one time, [Eclipse](http://www.eclipse.org/) was the standard development environment for OR. While the following documentation is still provided for those who want to make use of it, in recent years our users have found setting up an Eclipse IDE for use with OR to be very challenging. _**We no longer recommend Eclipse as a development environment for OpenRocket.**_
 
 To obtain the source code from within Eclipse, you will need install the [EGit](http://www.eclipse.org/egit/) plugin to Eclipse.
 
