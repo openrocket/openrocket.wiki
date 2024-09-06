@@ -18,7 +18,9 @@ You can run the JAR file with the following command line arguments:
 | -Duser.country | Set the user country |
 | -Djava.version | Set the Java version |
 | -Dopenrocket.ignore-jre | Whether to ignore checking the JRE version at startup |
-| -Dopenrocket.laf={theme}| Set the UI theme (choices are 'LIGHT' or 'DARK')
+| -Dopenrocket.laf={theme}| Set the UI theme (choices are 'LIGHT' or 'DARK') |
+| -Dopenrocket.bypass.presets | Bypass loading component presets |
+| -Dopenrocket.bypass.motors | Bypass loading motors |
 | ... | ... |
 
 Run as `java -D{argument}={value} -jar OpenRocket.jar`
