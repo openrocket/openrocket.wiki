@@ -21,6 +21,7 @@ You can run the JAR file with the following command line arguments:
 | -Dopenrocket.laf={theme}| Set the UI theme (choices are 'LIGHT' or 'DARK') |
 | -Dopenrocket.bypass.presets | Bypass loading component presets |
 | -Dopenrocket.bypass.motors | Bypass loading motors |
+| -Dopenrocket.debug.checkAllVersionUpdates | Check for all software updates, even if you selected "Ignore this update" in the update dialog |
 | ... | ... |
 
 Run as `java -D{argument}={value} -jar OpenRocket.jar`
