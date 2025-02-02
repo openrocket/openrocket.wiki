@@ -22,7 +22,7 @@ You can run the JAR file with the following command line arguments:
 | -Dopenrocket.bypass.presets | Bypass loading component presets |
 | -Dopenrocket.bypass.motors | Bypass loading motors |
 | -Dopenrocket.debug.checkAllVersionUpdates | Check for all software updates, even if you selected "Ignore this update" in the update dialog |
-| -Dopenrocket.3d.disable | Disable 3D rendering |
+
 | ... | ... |
 
 Run as `java -D{argument}={value} -jar OpenRocket.jar`
